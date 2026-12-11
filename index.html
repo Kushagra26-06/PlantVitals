@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlantVitals — Smart Plant Care Analyzer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="mode-home">
+  <!-- Full-page photorealistic background layers -->
+  <div class="page-bg page-bg-hero" aria-hidden="true"></div>
+  <div class="page-bg page-bg-soft" aria-hidden="true"></div>
+  <div class="page-bg page-bg-analyzing" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Full-width Top Navigation Bar -->
+    <header class="topbar" id="topbar">
+      <button type="button" class="brand-btn" id="brandHomeBtn" aria-label="Go to Home">
+        <span class="leaf-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/>
+          </svg>
+        </span>
+        <span class="brand-name">PlantVitals</span>
+      </button>
+
+      <nav class="top-nav" aria-label="Main navigation">
+        <button type="button" class="nav-link active" data-screen="home" id="navHome">
+          <span class="nav-leaf" aria-hidden="true">🌿</span> Home
+        </button>
+        <button type="button" class="nav-link" data-screen="input" id="navAnalyzer">Analyzer</button>
+        <button type="button" class="nav-link" data-screen="about" id="navAbout">About</button>
+        <div class="unit-toggle" role="group" aria-label="Temperature unit">
+          <button type="button" id="unitC" class="unit-btn active" data-unit="C">°C</button>
+          <button type="button" id="unitF" class="unit-btn" data-unit="F">°F</button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ==================== SCREEN 1: FULL-PAGE HERO ==================== -->
+    <section id="screen-home" class="screen active" aria-label="Welcome">
+      <!-- Full-width very light horizontal wavy curves (behind the pot) -->
+      <svg class="hero-waves" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,150 C320,60 560,230 920,120 C1150,50 1320,115 1440,85 L1440,360 L0,360 Z" fill="rgba(195, 234, 204, 0.30)" />
+        <path d="M0,245 C290,175 540,310 860,210 C1100,135 1290,215 1440,175 L1440,360 L0,360 Z" fill="rgba(178, 226, 189, 0.24)" />
+      </svg>
+      <!-- Realistic potted plant photo scaled to fit 100% inside viewport, above waves -->
+      <img src="assets/hero-bg.jpg" alt="" class="hero-plant-img" aria-hidden="true" />
+      <!-- Soft-focus realistic short growing plant in mid-ground -->
+      <img src="assets/mid-sprout.jpg" alt="" class="hero-mid-sprout" aria-hidden="true" />
+      <!-- Subtle mid-left botanical leaves accent -->
+      <svg class="hero-left-leaves" viewBox="0 0 180 260" fill="none" aria-hidden="true">
+        <path d="M12 180 C30 120, 78 88, 138 76 C122 132, 74 168, 12 180Z" fill="rgba(22, 101, 52, 0.16)" />
+        <path d="M12 180 C60 140, 96 112, 138 76" stroke="rgba(20, 83, 45, 0.26)" stroke-width="2" stroke-linecap="round" />
+        <path d="M8 115 C22 72, 56 48, 96 40 C86 82, 52 108, 8 115Z" fill="rgba(21, 128, 61, 0.13)" />
+        <path d="M22 225 C46 196, 86 184, 126 190 C102 218, 62 232, 22 225Z" fill="rgba(22, 101, 52, 0.12)" />
+      </svg>
+      <div class="hero-stage">
+        <div class="hero-content">
+          <div class="hero-leaf-mark" aria-hidden="true">
+            <svg viewBox="0 0 56 56" fill="none">
+              <!-- Curved stem -->
+              <path d="M28 50 C28 38, 29 30, 32 22" stroke="#166534" stroke-width="2.6" stroke-linecap="round" />
+              <path d="M29 36 C24 32, 20 29, 17 26" stroke="#166534" stroke-width="2.2" stroke-linecap="round" />
+              <!-- Large upper-right leaf -->
+              <path d="M31 24 C32 12, 40 6, 51 5 C50 17, 43 24, 31 24Z" fill="#22c55e" stroke="#166534" stroke-width="1.8" stroke-linejoin="round" />
+              <path d="M31 24 C38 17, 44 12, 51 5" stroke="#dcfce7" stroke-width="1.4" stroke-linecap="round" opacity="0.7" />
+              <!-- Smaller left leaf -->
+              <path d="M24 31 C14 31, 7 25, 6 16 C15 16, 22 22, 24 31Z" fill="#4ade80" stroke="#166534" stroke-width="1.8" stroke-linejoin="round" />
+              <path d="M24 31 C18 26, 12 21, 6 16" stroke="#dcfce7" stroke-width="1.3" stroke-linecap="round" opacity="0.7" />
+            </svg>
+          </div>
+          <h1 class="hero-title">PlantVitals</h1>
+          <h2 class="hero-subtitle">Smart Plant Care Analyzer</h2>
+          <p class="hero-desc">
+            Know what your plant needs — water, sunlight, humidity, or just a little care!
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" id="startAnalyzingBtn" class="cta-btn cta-hero">
+              Start Analyzing <span aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div class="feature-strip">
+            <div class="feature-pill glass-green-card">
+              <span class="feature-icon" aria-hidden="true">💧</span>
+              <span>Check Water Needs</span>
+            </div>
+            <div class="feature-pill glass-green-card">
+              <span class="feature-icon" aria-hidden="true">☀️</span>
+              <span>Analyze Sunlight</span>
+            </div>
+            <div class="feature-pill glass-green-card">
+              <span class="feature-icon" aria-hidden="true">🌡️</span>
+              <span>Monitor Temperature</span>
+            </div>
+            <div class="feature-pill glass-green-card">
+              <span class="feature-icon" aria-hidden="true">🌿</span>
+              <span>Get Care Tips</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: ENTER PLANT CONDITIONS ==================== -->
+    <section id="screen-input" class="screen" aria-label="Enter Plant Conditions">
+      <div class="screen-container">
+        <div class="glass-panel form-card">
+          <div class="form-header">
+            <div>
+              <h2 class="section-heading">
+                <span class="heading-leaf" aria-hidden="true">🌱</span> Enter Plant Conditions
+              </h2>
+              <p class="section-sub">Select your plant and provide the current environmental conditions:</p>
+            </div>
+            <div class="scenario-pills" aria-label="Quick sample presets">
+              <button type="button" class="pill-btn" data-scenario="optimal">Ideal Sample</button>
+              <button type="button" class="pill-btn" data-scenario="overwatered">Overwatered</button>
+              <button type="button" class="pill-btn" data-scenario="dry-heat">Dry &amp; Hot</button>
+            </div>
+          </div>
+
+          <div class="plant-select-row">
+            <div class="plant-select-wrap">
+              <label for="plantSelect" class="field-label">Plant Type</label>
+              <div class="select-with-icon">
+                <span class="select-leaf" aria-hidden="true">🌿</span>
+                <select id="plantSelect" class="select-input"></select>
+              </div>
+            </div>
+            <div class="plant-quick-info glass-green-card" id="plantQuickInfo">
+              <div class="plant-quick-top">
+                <span id="plantScientific" class="scientific-name"></span>
+                <span id="plantCategory" class="category-badge"></span>
+              </div>
+              <p id="plantNotes" class="plant-notes"></p>
+            </div>
+          </div>
+
+          <!-- Custom Target Editor -->
+          <div id="customTargetsPanel" class="custom-targets glass-green-card hidden">
+            <h3>Custom Optimal Targets</h3>
+            <div class="custom-grid">
+              <label>Water Opt (%)
+                <span class="range-pair"><input type="number" id="custWaterMin" min="0" max="95" value="40"> – <input type="number" id="custWaterMax" min="5" max="100" value="65"></span>
+              </label>
+              <label>Sunlight Opt (hrs)
+                <span class="range-pair"><input type="number" id="custSunMin" min="0" max="13" step="0.5" value="5"> – <input type="number" id="custSunMax" min="1" max="14" step="0.5" value="8"></span>
+              </label>
+              <label>Humidity Opt (%)
+                <span class="range-pair"><input type="number" id="custHumMin" min="10" max="95" value="45"> – <input type="number" id="custHumMax" min="15" max="100" value="70"></span>
+              </label>
+              <label>Temp Opt (°C)
+                <span class="range-pair"><input type="number" id="custTempMin" min="5" max="38" value="18"> – <input type="number" id="custTempMax" min="8" max="42" value="26"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="inputs-grid-2x2">
+            <!-- Soil Moisture -->
+            <div class="slider-card glass-green-card">
+              <div class="slider-top">
+                <label for="waterInput" class="slider-label">
+                  <span class="param-icon" aria-hidden="true">💧</span> Soil Moisture (%)
+                </label>
+                <span class="value-badge" id="waterValueDisplay">50%</span>
+              </div>
+              <input type="range" id="waterInput" min="0" max="100" step="1" value="50" />
+              <div class="slider-scale">
+                <span>Dry (0%)</span>
+                <span id="waterDescriptor" class="descriptor-text">Moist</span>
+                <span>Wet (100%)</span>
+              </div>
+            </div>
+
+            <!-- Temperature -->
+            <div class="slider-card glass-green-card">
+              <div class="slider-top">
+                <label for="temperatureInput" class="slider-label">
+                  <span class="param-icon" aria-hidden="true">🌡️</span> <span>Temperature (<span class="temp-unit-label">°C</span>)</span>
+                </label>
+                <span class="value-badge" id="temperatureValueDisplay">25°C</span>
+              </div>
+              <input type="range" id="temperatureInput" min="0" max="42" step="1" value="25" />
+              <div class="slider-scale">
+                <span id="tempMinLabel">0°C</span>
+                <span id="temperatureDescriptor" class="descriptor-text">Warm &amp; Ideal</span>
+                <span id="tempMaxLabel">42°C</span>
+              </div>
+            </div>
+
+            <!-- Sunlight Exposure -->
+            <div class="slider-card glass-green-card">
+              <div class="slider-top">
+                <label for="sunlightInput" class="slider-label">
+                  <span class="param-icon" aria-hidden="true">☀️</span> Sunlight Exposure (hrs/day)
+                </label>
+                <span class="value-badge" id="sunlightValueDisplay">6 hrs</span>
+              </div>
+              <input type="range" id="sunlightInput" min="0" max="14" step="0.5" value="6" />
+              <div class="slider-scale">
+                <span>Shade (0h)</span>
+                <span id="sunlightDescriptor" class="descriptor-text">Bright</span>
+                <span>Full Sun (14h)</span>
+              </div>
+            </div>
+
+            <!-- Humidity -->
+            <div class="slider-card glass-green-card">
+              <div class="slider-top">
+                <label for="humidityInput" class="slider-label">
+                  <span class="param-icon" aria-hidden="true">💦</span> Humidity (%)
+                </label>
+                <span class="value-badge" id="humidityValueDisplay">55%</span>
+              </div>
+              <input type="range" id="humidityInput" min="10" max="100" step="1" value="55" />
+              <div class="slider-scale">
+                <span>Arid (10%)</span>
+                <span id="humidityDescriptor" class="descriptor-text">Balanced</span>
+                <span>Humid (100%)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" id="analyzePlantBtn" class="cta-btn cta-large">
+              <span aria-hidden="true">📊</span> Analyze Plant
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: FULL-PAGE ANALYZING TRANSITION ==================== -->
+    <section id="screen-analyzing" class="screen" aria-label="Analyzing Plant">
+      <div class="analyzing-stage">
+        <div class="analyzing-content">
+          <div class="sprout-orb" aria-hidden="true">
+            <div class="orb-glow"></div>
+            <div class="orb-ring"></div>
+            <span class="float-leaf fl-1">🍃</span>
+            <span class="float-leaf fl-2">🍃</span>
+            <span class="float-leaf fl-3">🍃</span>
+            <span class="float-leaf fl-4">🍃</span>
+            <svg viewBox="0 0 80 80" fill="none" class="sprout-svg">
+              <!-- Realistic soil mound -->
+              <path d="M14 60 C24 50, 56 50, 66 60 C56 66, 24 66, 14 60 Z" fill="#4a3121" />
+              <path d="M18 59 C28 53, 52 53, 62 59" stroke="#6b4a35" stroke-width="2" stroke-linecap="round" />
+              <!-- Stem -->
+              <path d="M40 55 V32" stroke="#86efac" stroke-width="2.8" stroke-linecap="round" />
+              <!-- Left & Right glossy leaves -->
+              <path d="M40 36 C26 35, 18 25, 20 15 C31 15, 39 24, 40 36 Z" fill="#86efac" />
+              <path d="M40 36 C29 27, 24 21, 20 15" stroke="#166534" stroke-width="1.4" stroke-linecap="round" opacity="0.65" />
+              <path d="M40 33 C54 32, 62 22, 60 12 C49 12, 41 21, 40 33 Z" fill="#4ade80" />
+              <path d="M40 33 C51 24, 56 18, 60 12" stroke="#14532d" stroke-width="1.4" stroke-linecap="round" opacity="0.65" />
+            </svg>
+          </div>
+          <h2>Analyzing Your Plant...</h2>
+          <p>Checking water, sunlight, temperature and more...</p>
+          <div class="loading-bar-track">
+            <div class="loading-bar-fill" id="loadingBarFill"></div>
+          </div>
+          <div class="loading-pill">
+            <span class="pill-leaf-dot" aria-hidden="true">🌿</span> This will just take a moment!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 4: PLANT HEALTH STATUS & RESULTS ==================== -->
+    <section id="screen-results" class="screen" aria-label="Plant Health Status">
+      <div class="screen-container">
+        <div class="glass-panel results-card">
+          <!-- Top Row: Realistic Plant Photo + Overall Health Score -->
+          <div class="results-top-grid">
+            <div class="plant-portrait glass-green-card">
+              <div class="portrait-photo-wrap">
+                <img src="assets/plant-portrait.jpg" alt="Healthy potted houseplant" class="portrait-photo" />
+              </div>
+              <div class="portrait-meta">
+                <h3 id="resultPlantName" class="portrait-name"></h3>
+                <span id="resultPlantSci" class="portrait-sci"></span>
+              </div>
+            </div>
+
+            <div class="health-status-box glass-green-card">
+              <h2 class="section-heading">Plant Health Status</h2>
+              <div class="score-layout">
+                <div class="score-ring-wrap">
+                  <svg class="score-ring" viewBox="0 0 120 120">
+                    <circle class="ring-bg" cx="60" cy="60" r="50" />
+                    <circle class="ring-fill" id="scoreRingFill" cx="60" cy="60" r="50" />
+                  </svg>
+                  <div class="score-center">
+                    <span id="overallScoreValue" class="score-num">--</span>
+                    <span class="score-denom">/100</span>
+                  </div>
+                </div>
+
+                <div class="score-verdict">
+                  <span id="overallStatusBadge" class="status-badge">--</span>
+                  <p id="overallMessage" class="verdict-message"></p>
+                  <p id="problemSummaryLine" class="problem-summary"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compound Risk Alerts -->
+          <div id="compoundRisksContainer" class="compound-risks hidden"></div>
+
+          <!-- Bottom Row: Parameter Analysis + Care Recommendations -->
+          <div class="results-bottom-grid">
+            <div class="analysis-box glass-green-card">
+              <h3 class="box-heading">Parameter Analysis</h3>
+              <div id="parameterRows" class="parameter-rows"></div>
+            </div>
+
+            <div class="recommendations-box glass-green-tint">
+              <h3 class="box-heading">
+                <span aria-hidden="true">💡</span> Care Recommendations
+              </h3>
+              <ul id="recommendationsList" class="recommendations-list"></ul>
+              <div class="results-actions">
+                <button type="button" id="adjustConditionsBtn" class="secondary-btn">Adjust Conditions</button>
+                <button type="button" id="analyzeAnotherBtn" class="cta-btn">
+                  <span aria-hidden="true">🌿</span> Analyze Another Plant
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Check-Ins -->
+          <div class="history-section">
+            <div class="history-header">
+              <h3>Saved Check-In History</h3>
+              <div class="history-btns">
+                <button type="button" id="saveCheckinBtn" class="pill-btn">Save This Result</button>
+                <button type="button" id="clearHistoryBtn" class="text-btn">Clear</button>
+              </div>
+            </div>
+            <ul id="historyList" class="history-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 5: ABOUT ==================== -->
+    <section id="screen-about" class="screen" aria-label="About PlantVitals">
+      <div class="screen-container">
+        <div class="glass-panel about-card">
+          <h2 class="section-heading">
+            <span class="heading-leaf" aria-hidden="true">🌿</span> About PlantVitals
+          </h2>
+          <p class="about-lead">
+            PlantVitals helps indoor and garden plant owners check whether their plants are getting the right balance of <strong>water</strong>, <strong>sunlight</strong>, <strong>humidity</strong>, and <strong>temperature</strong>.
+          </p>
+          <div class="about-grid">
+            <div class="about-item glass-green-card">
+              <h3>1. Species-Specific Targets</h3>
+              <p>Includes tailored optimal and tolerable ranges for Tulsi, Rose, Aloe Vera, Money Plant, Snake Plant, and more — plus a Custom profile.</p>
+            </div>
+            <div class="about-item glass-green-card">
+              <h3>2. Weighted Health Score</h3>
+              <p>Combines all four environmental readings into an indicative 0–100 score so a single critical issue is never masked by other healthy metrics.</p>
+            </div>
+            <div class="about-item glass-green-card">
+              <h3>3. Problem &amp; Risk Detection</h3>
+              <p>Flags unsuitable parameters (too low or too high) and warns about combined stress such as overwatering in low light.</p>
+            </div>
+            <div class="about-item glass-green-card">
+              <h3>4. Actionable Care Tips</h3>
+              <p>Provides clear, practical steps you can take right away to bring your plant back into its thriving zone.</p>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" id="aboutStartBtn" class="cta-btn">Start Analyzing →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="plants-data.js"></script>
+  <script src="analyzer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
