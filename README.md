@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/readme-banner.jpg" alt="Inspecting Plant Health with Magnifying Glass" width="720" />
+  <img src="assets/readme-banner.jpg" alt="Inspecting Plant Health with Magnifying Glass" width="480" />
 </p>
 
 <p align="center">
