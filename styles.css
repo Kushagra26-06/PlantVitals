@@ -11,8 +11,12 @@
   --text-muted: #475569;
   --status-opt: #16a34a;
   --status-opt-bg: rgba(22, 163, 74, 0.14);
+  --status-healthy: #22c55e;
+  --status-healthy-bg: rgba(34, 197, 94, 0.14);
   --status-warn: #d97706;
   --status-warn-bg: rgba(217, 119, 6, 0.14);
+  --status-stressed: #ea580c;
+  --status-stressed-bg: rgba(234, 88, 12, 0.14);
   --status-crit: #dc2626;
   --status-crit-bg: rgba(220, 38, 38, 0.14);
   --radius-lg: 22px;
@@ -255,32 +259,39 @@ body:not(.mode-home) .unit-btn.active {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Glass Surfaces */
+/* Glass Surfaces — true translucent glassy green aesthetic */
 .glass-panel {
-  background: rgba(247, 253, 249, 0.78);
-  backdrop-filter: blur(20px) saturate(1.2);
-  -webkit-backdrop-filter: blur(20px) saturate(1.2);
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  border-radius: var(--radius-lg);
-  box-shadow: 0 22px 54px rgba(15, 65, 30, 0.16);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.56), rgba(236, 253, 243, 0.48));
+  backdrop-filter: blur(26px) saturate(1.35);
+  -webkit-backdrop-filter: blur(26px) saturate(1.35);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 26px;
+  box-shadow:
+    0 24px 60px rgba(15, 65, 30, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .glass-green-card {
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(22, 101, 52, 0.15);
-  border-radius: var(--radius-md);
-  box-shadow: 0 6px 20px rgba(20, 83, 45, 0.06);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.68), rgba(232, 250, 238, 0.52));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(22, 101, 52, 0.14);
+  border-radius: 16px;
+  box-shadow:
+    0 8px 24px rgba(20, 83, 45, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
 .glass-green-tint {
-  background: var(--glass-green-tint);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(22, 101, 52, 0.2);
-  border-radius: var(--radius-md);
+  background: linear-gradient(145deg, rgba(220, 252, 231, 0.64), rgba(200, 246, 218, 0.48));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(22, 101, 52, 0.18);
+  border-radius: 16px;
+  box-shadow:
+    0 8px 24px rgba(20, 83, 45, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
 }
 
 /* ==================== SCREEN 1: FULL-PAGE HERO ==================== */
@@ -706,10 +717,43 @@ body:not(.mode-home) .unit-btn.active {
   text-align: center;
 }
 
+/* Custom Sleek Range Sliders */
 input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
   width: 100%;
-  accent-color: var(--green-primary);
-  height: 7px;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(22, 163, 74, 0.28), rgba(22, 101, 52, 0.16));
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #22c55e, #15803d);
+  border: 3px solid #ffffff;
+  box-shadow: 0 3px 10px rgba(20, 83, 45, 0.35);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  box-shadow: 0 4px 14px rgba(20, 83, 45, 0.45);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #22c55e, #15803d);
+  border: 3px solid #ffffff;
+  box-shadow: 0 3px 10px rgba(20, 83, 45, 0.35);
   cursor: pointer;
 }
 
@@ -918,6 +962,7 @@ input[type="range"] {
   width: 120px;
   height: 120px;
   transform: rotate(-90deg);
+  filter: drop-shadow(0 6px 14px rgba(22, 163, 74, 0.22));
 }
 
 .ring-bg {
@@ -968,7 +1013,9 @@ input[type="range"] {
 }
 
 .status-badge.optimal { background: var(--status-opt-bg); color: var(--status-opt); }
+.status-badge.healthy { background: var(--status-healthy-bg); color: var(--status-healthy); }
 .status-badge.warning { background: var(--status-warn-bg); color: var(--status-warn); }
+.status-badge.stressed { background: var(--status-stressed-bg); color: var(--status-stressed); }
 .status-badge.critical { background: var(--status-crit-bg); color: var(--status-crit); }
 
 .verdict-message {
@@ -1081,8 +1128,8 @@ input[type="range"] {
 /* Range Gauge Bar */
 .gauge-track {
   position: relative;
-  height: 8px;
-  background: rgba(148, 163, 184, 0.25);
+  height: 10px;
+  background: rgba(148, 163, 184, 0.22);
   border-radius: 999px;
   overflow: visible;
 }
@@ -1091,20 +1138,20 @@ input[type="range"] {
   position: absolute;
   top: 0;
   height: 100%;
-  background: rgba(22, 163, 74, 0.38);
+  background: linear-gradient(90deg, rgba(34, 197, 94, 0.45), rgba(22, 163, 74, 0.55));
   border-radius: 999px;
 }
 
 .gauge-marker {
   position: absolute;
   top: 50%;
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   background: #ffffff;
-  border: 3px solid var(--green-primary);
+  border: 3.5px solid var(--green-primary);
   transform: translate(-50%, -50%);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
 
 .gauge-marker.warning { border-color: var(--status-warn); }

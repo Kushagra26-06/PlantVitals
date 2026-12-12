@@ -277,18 +277,26 @@ function analyzePlantCare(plant, readings) {
   const criticalCount = Object.values(metrics).filter((m) => m.status.startsWith("critical")).length;
   const optimalCount = Object.values(metrics).filter((m) => m.status === "optimal").length;
 
-  if (criticalCount > 0 || overallScore < 60) {
+  if (overallScore < 40 || criticalCount >= 3) {
     overallStatus = "critical";
-    overallLabel = "At Risk";
-    overallMessage = `Immediate adjustments recommended. ${criticalCount || 1} environmental factor${criticalCount > 1 ? "s are" : " is"} outside safe limits for ${plant.name}.`;
-  } else if (optimalCount === 4 && overallScore >= 95) {
-    overallStatus = "optimal";
-    overallLabel = "Thriving";
-    overallMessage = `All four vitals are in the optimal zone! Your ${plant.name} has ideal conditions for healthy growth.`;
-  } else {
+    overallLabel = "Critical Risk";
+    overallMessage = `Urgent care needed! ${criticalCount || "Multiple"} environmental factor${criticalCount === 1 ? " is" : "s are"} severely outside safe limits for ${plant.name}.`;
+  } else if (overallScore < 60 || criticalCount >= 2) {
+    overallStatus = "stressed";
+    overallLabel = "Stressed";
+    overallMessage = `Your ${plant.name} is experiencing stress from multiple out-of-range conditions. Prompt adjustments are recommended.`;
+  } else if (overallScore < 75 || criticalCount === 1) {
     overallStatus = "warning";
     overallLabel = "Needs Attention";
-    overallMessage = `Mostly healthy, with minor tweaks needed to bring all conditions into ${plant.name}'s sweet spot.`;
+    overallMessage = `Fair conditions, though tweaks are needed to bring all vitals into ${plant.name}'s sweet spot.`;
+  } else if (overallScore >= 90) {
+    overallStatus = "optimal";
+    overallLabel = "Thriving";
+    overallMessage = `All vitals are in or near the optimal zone! Your ${plant.name} has ideal conditions for healthy growth.`;
+  } else {
+    overallStatus = "healthy";
+    overallLabel = "Healthy";
+    overallMessage = `Your ${plant.name} is in good shape! Small refinements could make conditions even better.`;
   }
 
   const compoundRisks = detectCompoundRisks(readings, metrics);

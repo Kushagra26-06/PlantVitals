@@ -270,13 +270,14 @@ function renderResults(plant, result) {
   const offset = circumference - (result.overallScore / 100) * circumference;
   els.scoreRingFill.style.strokeDashoffset = offset.toFixed(1);
 
-  if (result.overallStatus === "optimal") {
-    els.scoreRingFill.style.stroke = "var(--status-opt)";
-  } else if (result.overallStatus === "warning") {
-    els.scoreRingFill.style.stroke = "var(--status-warn)";
-  } else {
-    els.scoreRingFill.style.stroke = "var(--status-crit)";
-  }
+  const ringColors = {
+    optimal: "var(--status-opt)",
+    healthy: "var(--status-healthy)",
+    warning: "var(--status-warn)",
+    stressed: "var(--status-stressed)",
+    critical: "var(--status-crit)"
+  };
+  els.scoreRingFill.style.stroke = ringColors[result.overallStatus] || "var(--status-warn)";
 
   els.overallScoreValue.textContent = result.overallScore;
   els.overallStatusBadge.textContent = result.overallLabel;
@@ -311,6 +312,7 @@ function renderResults(plant, result) {
 
   // Parameter Analysis Rows
   const order = ["water", "sunlight", "temperature", "humidity"];
+  const paramIcons = { water: "💧", sunlight: "☀️", temperature: "🌡️", humidity: "💦" };
   els.parameterRows.innerHTML = order
     .map((key) => {
       const m = result.metrics[key];
@@ -344,7 +346,7 @@ function renderResults(plant, result) {
         <div class="param-row">
           <div class="param-row-top">
             <div>
-              <span class="param-title">${meta.label}</span>
+              <span class="param-title"><span aria-hidden="true">${paramIcons[key]}</span> ${meta.label}</span>
               <span class="param-reading">${displayVal} (Ideal: ${idealText})</span>
             </div>
             <span class="param-status-pill ${m.status}">${m.statusLabel}</span>
