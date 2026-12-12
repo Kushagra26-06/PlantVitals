@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/readme-banner.jpg" alt="Inspecting Plant Health with Magnifying Glass" width="480" />
+  <img src="assets/plant-inspection-banner.jpg" alt="Inspecting Plant Health with Magnifying Glass" width="480" />
 </p>
 
 <p align="center">
@@ -78,7 +78,7 @@ PlantVitals/
 │   ├── analyzing-bg.jpg      # Deep forest-green backdrop for the Analyzing transition
 │   ├── plant-portrait.jpg    # Studio plant portrait for the Results dashboard
 │   ├── mid-sprout.jpg        # Soft-focus mid-ground sprout accent
-│   └── readme-banner.jpg     # GitHub README banner image
+│   └── plant-inspection-banner.jpg # GitHub README banner image
 └── README.md             # Project documentation
 ```
 
